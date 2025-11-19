@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta-name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <div id="back">
+        <div class="backRight"></div>
+        <div class="backLeft"></div>
+    </div>
+    
+    <div id="slideBox">
+        <div class="topLayer">
+
+            <!-- LEFT PANEL: SIGN UP -->
+            <div class="left">
+                <div class="content">
+                    <h2>Sign Up</h2>
+                    <form id="signupForm">
+                        <div class="form-element form-stack">
+                            <label for="username-signup">Username</label>
+                            <input id="username-signup" type="text" required>
+                        </div>
+
+                        <div class="form-element form-stack">
+                            <label for="email-signup">Email</label>
+                            <input id="email-signup" type="email" required>
+                        </div>
+
+                        <div class="form-element form-stack">
+                            <label for="password-signup">Password</label>
+                            <input id="password-signup" type="password" required>
+                        </div>
+
+                        <div class="form-element form-checkbox">
+                            <input id="remember-me" type="checkbox" class="checkbox">
+                            <label for="remember-me">I agree to the Terms & Conditions</label>
+                        </div>
+
+                        <div class="form-element form-submit">
+                            <button class="signup" type="submit">Register</button>
+                            <button class="off login" type="button" onclick="slideLogin()">Log In</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- RIGHT PANEL: LOGIN -->
+            <div class="right">
+                <div class="content">
+                    <h2>Log In</h2>
+                    <form id="loginForm">
+
+                        <div class="form-element form-stack">
+                            <label for="email-login">Email</label>
+                            <input id="email-login" type="email" required>
+                        </div>
+
+                        <div class="form-element form-stack">
+                            <label for="password-login">Password</label>
+                            <input id="password-login" type="password" required>
+                        </div>
+
+                        <div class="form-element form-checkbox">
+                            <input id="stay-signed-in" type="checkbox" class="checkbox">
+                            <label for="stay-signed-in">Keep me signed in</label>
+                        </div>
+
+                        <div class="form-element form-submit">
+                            <button class="login" type="submit">Sign In</button>
+                            <button class="off signup" type="button" onclick="slideSignup()">Sign Up</button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+
+    <!-- 🔥 ADD FIREBASE HERE (ABOVE login.js) -->
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { 
+        getAuth, 
+        createUserWithEmailAndPassword, 
+        signInWithEmailAndPassword 
+    } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+    import { 
+        getFirestore, 
+        doc, 
+        setDoc 
+    } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyDymGkPAMLwjWZoETlWONFf0qizEZizv5c",
+        authDomain: "login-dfbcb.firebaseapp.com",
+        projectId: "login-dfbcb",
+        storageBucket: "login-dfbcb.appspot.com",
+        messagingSenderId: "1076925952050",
+        appId: "1:1076925952050:web:6840132fbe1862fb184c2b"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // Make available to login.js
+    window.auth = auth;
+    window.db = db;
+    window.createUserWithEmailAndPassword = createUserWithEmailAndPassword;
+    window.signInWithEmailAndPassword = signInWithEmailAndPassword;
+    window.doc = doc;
+    window.setDoc = setDoc;
+</script>
+
+    <script src="index.js"></script>
+
+</body>
+</html>
